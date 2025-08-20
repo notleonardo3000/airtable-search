@@ -198,16 +198,8 @@ def advanced(body: AdvancedQuery, key: str = Query(...)):
 # ─────────────────────────────────────────────────────────────────────────────
 @app.get("/public_q")
 def public_q(q: str, tables: Optional[str] = None, limit: int = 50):
-    """
-    Read-only search across text fields. No key required. Results capped.
-    Intended for safe public consumption (e.g., by assistants).
-    """
-    # cap results hard
     limit = max(1, min(limit, 200))
-
     allowed = get_all_table_names() if RAW_TABLES.strip() == "*" else TABLES
-
-    # choose tables
     if tables:
         selected = [t.strip() for t in tables.split(",") if t.strip()]
         selected = [t for t in selected if t in allowed]
